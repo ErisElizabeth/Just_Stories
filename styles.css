@@ -1,0 +1,138 @@
+:root {
+  color-scheme: dark;
+  --bg: #080a0f;
+  --surface: #111722;
+  --surface-strong: #182131;
+  --text: #f5f7fb;
+  --muted: #aeb8c8;
+  --accent: #6ed2ff;
+  --accent-strong: #92e0ff;
+  --danger: #ff8078;
+  --danger-strong: #ffaaa5;
+  --border: rgba(255, 255, 255, 0.12);
+  --shadow: rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(110, 210, 255, 0.16), transparent 34rem),
+    linear-gradient(180deg, #0c1018 0%, var(--bg) 64%);
+  color: var(--text);
+}
+
+.app-shell {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.player {
+  width: min(100%, 26rem);
+  display: grid;
+  gap: 1.6rem;
+  padding: clamp(2rem, 8vw, 3rem);
+  background: rgba(17, 23, 34, 0.88);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 1.5rem 4rem var(--shadow);
+  text-align: center;
+}
+
+.brand {
+  display: grid;
+  gap: 0.35rem;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.15rem, 12vw, 3.35rem);
+  line-height: 0.98;
+  font-weight: 800;
+}
+
+.brand p {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.status {
+  min-height: 1.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.control-button {
+  min-height: 3.35rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #061019;
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease,
+    background 150ms ease;
+}
+
+.control-button:active {
+  transform: translateY(1px);
+}
+
+.control-button:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.72);
+  outline-offset: 3px;
+}
+
+.play {
+  background: var(--accent);
+}
+
+.play:hover {
+  background: var(--accent-strong);
+}
+
+.stop {
+  background: var(--danger);
+}
+
+.stop:hover {
+  background: var(--danger-strong);
+}
+
+@media (max-width: 24rem) {
+  .app-shell {
+    padding: 1rem;
+  }
+
+  .player {
+    padding: 1.5rem;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+}
